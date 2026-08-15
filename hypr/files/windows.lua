@@ -72,23 +72,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "Bluetooth TUI",
-	match = { class = "^(bluetui)$" },
-	float = true,
-	size = { 400, 300 },
-	move = { 1483, 40 },
-	no_dim = true,
-})
-
-hl.window_rule({
-	name = "Btop",
-	match = { class = "^(monitor)$" },
-	float = true,
-	size = { 841, 458 },
-	move = { 1066, 42 },
-})
-
-hl.window_rule({
 	name = "Qalculate",
 	match = { title = "Qalculate!" },
 	float = true,
@@ -97,37 +80,9 @@ hl.window_rule({
 })
 
 -- ── Overlays ──────────────────────────────────────────────────────────────────
-hl.window_rule({
-	name = "fum",
-	match = { class = "^(fum)$" },
-	float = true,
-	pin = true,
-	size = { 277, 146 },
-	move = { 1634, 43 },
-	no_dim = true,
-})
-
 hl.layer_rule({
 	name = "gsr",
 	match = { namespace = "^(gsr-ui)$" },
 	blur = true,
 	ignore_alpha = 0.0,
-})
-
--- ══════════════════════════════════════════════════════════════════════════════
---  LAYER RULES
--- ══════════════════════════════════════════════════════════════════════════════
-
-hl.layer_rule({
-	name = "swaync control center",
-	match = { namespace = "^(swaync-control-center)$" },
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-	name = "swaync notification window",
-	match = { namespace = "^(swaync-notification-window)$" },
-	blur = true,
-	ignore_alpha = 0.5,
 })

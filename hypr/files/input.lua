@@ -30,6 +30,7 @@ hl.config({
 			natural_scroll = true,
 			tap_to_click = true,
 			drag_lock = 1,
+			disable_while_typing = true,
 		},
 	},
 })

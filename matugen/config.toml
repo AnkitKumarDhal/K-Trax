@@ -13,3 +13,11 @@ output_path = "~/.config/quickshell/src/theme/Colors.json"
 [templates.zathura]
 input_path  = "~/.config/matugen/templates/zathura.tera"
 output_path = "~/.config/zathura/matugen"
+
+[templates.obsidian]
+input_path  = "~/.config/matugen/templates/obsidian.css"
+output_path = "~/Obsidian Vault/.obsidian/snippets/matugen.css"
+
+[templates.hyprland]
+input_path  = "~/.config/matugen/templates/hyprland.lua"
+output_path = "~/.config/hypr/files/colors.lua"

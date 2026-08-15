@@ -7,7 +7,7 @@ local M = {}
 
 M.base46 = {
     theme = "yoru",
-    theme_toggle = { "yoru", "scaryforest" },
+    theme_toggle = { "yoru", "yoru" },
     transparent_background = false,
     hl_override = {
         Comment = { italic = true },
@@ -27,10 +27,28 @@ M.term = {
     },
 }
 -- M.nvdash = { load_on_startup = true }
--- M.ui = {
---       tabufline = {
---          lazyload = false
---      }
---}
+M.ui = {
+    theme = "yoru", -- or whatever theme you use
+
+    statusline = {
+        theme = "default", -- "default" | "vscode" | "vscode_colored" | "minimal"
+        separator_style = "default", -- "default" | "round" | "block" | "arrow"
+
+        -- Override specific modules
+        order = { "mode", "file", "git", "%=", "lsp_msg", "%=", "diagnostics", "lsp", "cursor", "cwd" },
+
+        modules = {
+            -- Add a custom module, e.g. show recording macro status
+            macro = function()
+                local reg = vim.fn.reg_recording()
+                return reg ~= "" and ("  @" .. reg .. " ") or ""
+            end,
+        },
+    },
+
+    tabufline = {
+        order = { "treeOffset", "buffers", "tabs", "btns" },
+    },
+}
 
 return M

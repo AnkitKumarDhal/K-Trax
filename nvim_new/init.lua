@@ -1,0 +1,9 @@
+-- ~/.config/nvim/init.lua
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+-- Load core settings first
+require("core.options")
+require("core.autocmds")
+require("lazy_bootstrap")
+require("core.mappings")

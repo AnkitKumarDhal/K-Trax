@@ -5,6 +5,7 @@
 -- ══════════════════════════════════════════════════════════════════════════════
 --  VARIABLES
 -- ══════════════════════════════════════════════════════════════════════════════
+local colors = require("files/colors")
 
 hl.config({
 
@@ -20,8 +21,8 @@ hl.config({
 		border_size = 1,
 
 		col = {
-			active_border = { colors = { "rgb(f4eac0)", "rgb(401810)" }, angle = 45 },
-			inactive_border = "rgb(6c757d)",
+			active_border = { colors = { colors.primary, colors.primary_container }, angle = 45 },
+			inactive_border = colors.outline_variant,
 		},
 
 		resize_on_border = false,
@@ -34,21 +35,21 @@ hl.config({
 		rounding = 6,
 		rounding_power = 2.0,
 		active_opacity = 1.0,
-		inactive_opacity = 0.85,
+		inactive_opacity = 1.0,
 
-		dim_inactive = true,
+		dim_inactive = false,
 		dim_strength = 0.4,
 		dim_special = 0.5,
 
 		shadow = {
-			enabled = true,
+			enabled = false,
 			range = 4,
 			render_power = 3,
 			color = "rgba(1a1a1aee)",
 		},
 
 		blur = {
-			enabled = true,
+			enabled = false,
 			size = 10,
 			passes = 4,
 			new_optimizations = true,
@@ -63,20 +64,16 @@ hl.config({
 		preserve_split = true,
 	},
 
-	master = {
-		new_status = "master",
-	},
-
 	-- ── Misc ──────────────────────────────────────────────────────────────────
 	misc = {
-		force_default_wallpaper = 2,
-		disable_hyprland_logo = false,
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
 		font_family = "SpaceMono Nerd Font",
 		animate_manual_resizes = true,
 		animate_mouse_windowdragging = true,
-		focus_on_activate = true,
+		focus_on_activate = false,
 		middle_click_paste = false,
-		vrr = 1,
+		vrr = 2,
 	},
 
 	-- ── Binds ─────────────────────────────────────────────────────────────────
