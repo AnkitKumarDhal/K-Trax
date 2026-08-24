@@ -66,3 +66,33 @@ autocmd("FileType", {
 		vim.opt_local.indentexpr = ""
 	end,
 })
+
+-- Detect filetype for buffers restored by sessions.
+-- Auto-session can reuse Neovim's initial buffer without triggering
+-- the normal BufRead/filetype-detection sequence.
+autocmd("BufEnter", {
+	group = augroup("RestoreFiletype", { clear = true }),
+	callback = function(event)
+		local buf = event.buf
+
+		if not vim.api.nvim_buf_is_valid(buf) then
+			return
+		end
+
+		if vim.bo[buf].filetype ~= "" then
+			return
+		end
+
+		if vim.bo[buf].buftype ~= "" then
+			return
+		end
+
+		if vim.api.nvim_buf_get_name(buf) == "" then
+			return
+		end
+
+		vim.api.nvim_buf_call(buf, function()
+			vim.cmd("filetype detect")
+		end)
+	end,
+})

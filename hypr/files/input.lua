@@ -57,6 +57,6 @@ hl.gesture({
 	direction = "down",
 	mods = "CTRL",
 	action = function()
-		hl.exec_cmd("wlogout")
+		hl.dispatch(hl.dsp.global("quickshell:sessionToggle"))
 	end,
 })

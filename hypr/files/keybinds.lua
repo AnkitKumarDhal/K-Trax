@@ -14,6 +14,7 @@ local menu = "quickshell:launcherToggle"
 local emoji = "quickshell:emojiPickerToggle"
 local mediaPopup = "quickshell:mediaPlayerPopup"
 local keybindsPopup = "quickshell:keybindsToggle"
+local sessionManager = "quickshell:sessionToggle"
 local editor = "kitty --override window_padding_width=0 --override background_opacity=1  -e nvim"
 local function toggleFloatingTiled()
 	local window = hl.get_active_window()
@@ -187,12 +188,12 @@ hl.bind(
 -- ── Brightness ────────────────────────────────────────────────────────────────
 hl.bind(
 	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
+	hl.dsp.exec_cmd("brightnessctl -n2 set 5%+"),
 	{ locked = true, repeating = true, description = "Increase Brightness" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
+	hl.dsp.exec_cmd("brightnessctl -n2 set 5%-"),
 	{ locked = true, repeating = true, description = "Decrease Brightness" }
 )
 
@@ -235,7 +236,7 @@ hl.bind(
 
 hl.bind(
 	"PRINT",
-	hl.dsp.exec_cmd("hyprshot -z -m active -o ~/Pictures"),
+	hl.dsp.exec_cmd("hyprshot -z -m active -m output -o ~/Pictures"),
 	{ locked = true, description = "Screenshot active monitor" }
 )
 hl.bind(
@@ -254,7 +255,7 @@ hl.bind(
 	hl.dsp.exec_cmd("killall qs || qs"),
 	{ description = "Kill all quickshell processes or start them again" }
 )
-hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.exec_cmd("wlogout"), { description = "Open wlogout" })
+hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.global(sessionManager), { description = "Open session manager" })
 hl.bind(mainMod .. " + Z", hl.dsp.global("quickshell:barHideToggle"), { description = "Hide the top bar" })
 hl.bind(mainMod .. " + X", hl.dsp.global("quickshell:focusModeToggle"), { description = "Toggle focus mode" })
 

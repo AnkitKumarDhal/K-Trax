@@ -135,6 +135,7 @@ return {
 				post_restore_cmds = {
 					function()
 						require("nvim-tree.api").tree.open()
+
 						vim.schedule(function()
 							vim.cmd("wincmd l")
 						end)

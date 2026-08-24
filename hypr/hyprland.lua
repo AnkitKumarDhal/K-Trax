@@ -69,12 +69,13 @@ end)
 
 -- ── Cursor ────────────────────────────────────────────────────────────────────
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Catppuccin-Mocha-Muave-Cursors")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 
 -- ── Qt ────────────────────────────────────────────────────────────────────────
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
--- hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
+hl.env("QT_STYLE_OVERRIDE", "qt6ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 

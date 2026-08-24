@@ -1,6 +1,6 @@
 -- ~/.config/nvim/init.lua
 vim.g.mapleader = " "
-vim.g.maplocalleader = " "
+vim.g.maplocalleader = "`"
 
 -- Load core settings first
 require("core.options")
