@@ -2,10 +2,7 @@ function wall
     set img (realpath $argv[1])
     set duration 1.5
 
-    # ══════════════════════════════════════════════════════════════
     # WALLPAPER
-    # ══════════════════════════════════════════════════════════════
-
     awww img $img \
         --transition-type any \
         --transition-duration $duration \
@@ -13,194 +10,437 @@ function wall
 
     sleep $duration
 
-
-    # ══════════════════════════════════════════════════════════════
     # PYWAL
-    #
-    # Pywal handles the terminal colors.
-    #
-    # Do NOT run `wal -c` here.
-    # ══════════════════════════════════════════════════════════════
-
     wal -i $img -n -b 000000
 
+    # PYWAL → MATUGEN INTERPRETER
+    set analysis_result (python3 -c "
+    import colorsys
+    import json
+    import math
+    import os
+    import sys
 
-    # ══════════════════════════════════════════════════════════════
-    # ANALYZE THE ACTUAL WALLPAPER
-    #
-    # We decide whether the wallpaper is truly monochrome using
-    # the original image, NOT Pywal's generated colors.
-    # ══════════════════════════════════════════════════════════════
+    wal_path = os.path.expanduser('~/.cache/wal/colors.json')
 
-    set theme_result (python3 -c "
-import json
-import subprocess
-import sys
+    # LOAD PYWAL
+    try:
+        with open(wal_path) as f:
+            data = json.load(f)
+    except Exception as e:
+        print('scheme-tonal-spot')
+        print('#808080')
+        print('fallback')
+        print(str(e))
+        sys.exit()
 
-img = sys.argv[1]
+    special = data.get('special', {})
+    colors = data.get('colors', {})
 
-# ---------------------------------------------------------------
-# Sample original wallpaper
-# ---------------------------------------------------------------
+    background = special.get('background', '#000000')
+    foreground = special.get('foreground', '#FFFFFF')
 
-try:
-    raw = subprocess.check_output([
-        'magick',
-        img,
-        '-resize', '128x128!',
-        '-depth', '8',
-        'rgb:-'
-    ])
-except Exception:
-    print('colorful')
-    print('#808080')
-    sys.exit()
+    # HELPERS
+    def rgb(hex_color):
+        h = hex_color.lstrip('#')
 
-pixels = [
-    (raw[i], raw[i + 1], raw[i + 2])
-    for i in range(0, len(raw), 3)
-]
+        if len(h) != 6:
+            return (0, 0, 0)
 
-if not pixels:
-    print('colorful')
-    print('#808080')
-    sys.exit()
+        return (
+            int(h[0:2], 16),
+            int(h[2:4], 16),
+            int(h[4:6], 16),
+        )
 
+    def hsv(hex_color):
+        r, g, b = rgb(hex_color)
+        return colorsys.rgb_to_hsv(
+            r / 255.0,
+            g / 255.0,
+            b / 255.0
+        )
 
-# ---------------------------------------------------------------
-# Calculate chroma for every pixel
-# ---------------------------------------------------------------
+    def chroma(hex_color):
+        r, g, b = rgb(hex_color)
+        return max(r, g, b) - min(r, g, b)
 
-chromas = [
-    max(r, g, b) - min(r, g, b)
-    for r, g, b in pixels
-]
+    def luminance(hex_color):
+        r, g, b = rgb(hex_color)
 
-mean_chroma = sum(chromas) / len(chromas)
+        r /= 255.0
+        g /= 255.0
+        b /= 255.0
 
-sorted_chroma = sorted(chromas)
+        def linear(c):
+            if c <= 0.04045:
+                return c / 12.92
+            return ((c + 0.055) / 1.055) ** 2.4
 
-def percentile(values, p):
-    index = int(len(values) * p)
+        r = linear(r)
+        g = linear(g)
+        b = linear(b)
 
-    if index >= len(values):
-        index = len(values) - 1
+        return (
+            0.2126 * r
+            + 0.7152 * g
+            + 0.0722 * b
+        )
 
-    return values[index]
+    def hue_distance(a, b):
+        d = abs(a - b)
+        return min(d, 1.0 - d)
 
-p95 = percentile(sorted_chroma, 0.95)
-p99 = percentile(sorted_chroma, 0.99)
+    def circular_mean(items):
+        if not items:
+            return 0.0
 
-strong_pixels = sum(
-    1 for c in chromas
-    if c >= 20
-)
+        sin_sum = 0.0
+        cos_sum = 0.0
+        weight_sum = 0.0
 
-strong_ratio = strong_pixels / len(chromas)
+        for hue, weight in items:
+            angle = hue * math.tau
 
+            sin_sum += math.sin(angle) * weight
+            cos_sum += math.cos(angle) * weight
+            weight_sum += weight
 
-# ---------------------------------------------------------------
-# Determine whether the ORIGINAL wallpaper is monochrome
-# ---------------------------------------------------------------
+        if weight_sum == 0:
+            return 0.0
 
-is_monochrome = False
+        return (math.atan2(sin_sum, cos_sum) / math.tau) % 1.0
 
-# Essentially grayscale everywhere.
-if mean_chroma < 8 and p99 < 20:
-    is_monochrome = True
+    # BUILD PALETTE
+    palette = []
 
-# Slightly tinted grayscale / compression noise.
-elif mean_chroma < 10 and strong_ratio < 0.001:
-    is_monochrome = True
+    for i in range(16):
+        key = f'color{i}'
 
+        if key not in colors:
+            continue
 
-# ---------------------------------------------------------------
-# MONOCHROME
-# ---------------------------------------------------------------
+        value = colors[key]
+        h, s, v = hsv(value)
+        c = chroma(value)
+        y = luminance(value)
 
-if is_monochrome:
-    print('monochrome')
-    print('#808080')
-    sys.exit()
+        palette.append({
+            'index': i,
+            'hex': value,
+            'h': h,
+            's': s,
+            'v': v,
+            'c': c,
+            'y': y,
+        })
 
+    if not palette:
+        print('scheme-tonal-spot')
+        print('#808080')
+        print('fallback')
+        sys.exit()
 
-# ---------------------------------------------------------------
-# COLORFUL
-#
-# Now use Pywal's generated palette as the source selector.
-# ---------------------------------------------------------------
+    # GLOBAL PALETTE METRICS
+    mean_saturation = sum(
+        p['s'] for p in palette
+    ) / len(palette)
 
-try:
-    with open('/home/$USER/.cache/wal/colors.json') as f:
-        data = json.load(f)
-except Exception:
-    print('colorful')
-    print('#808080')
-    sys.exit()
+    mean_chroma = sum(
+        p['c'] for p in palette
+    ) / len(palette)
 
+    mean_value = sum(
+        p['v'] for p in palette
+    ) / len(palette)
 
-colors = [
-    data['colors'][f'color{i}']
-    for i in range(1, 7)
-]
+    mean_luminance = sum(
+        p['y'] for p in palette
+    ) / len(palette)
 
+    strong_colors = [
+        p for p in palette
+        if p['s'] >= 0.30 and p['c'] >= 45
+    ]
 
-def chroma(h):
-    r = int(h[1:3], 16)
-    g = int(h[3:5], 16)
-    b = int(h[5:7], 16)
+    strong_color_ratio = (
+        len(strong_colors) / len(palette)
+    )
 
-    return max(r, g, b) - min(r, g, b)
+    # HUE DISTRIBUTION
+    BIN_COUNT = 24
+    bins = [0.0] * BIN_COUNT
 
+    for p in palette:
+        if p['s'] < 0.10 or p['c'] < 12:
+            continue
 
-best = max(colors, key=chroma)
+        index = int(p['h'] * BIN_COUNT) % BIN_COUNT
+        weight = 0.5 + (p['s'] * 0.5)
 
-print('colorful')
-print(best)
-" $img)
+        bins[index] += weight
 
+    total_hue_weight = sum(bins)
 
-    # ══════════════════════════════════════════════════════════════
-    # READ PYTHON RESULT
-    #
-    # Python prints:
-    #
-    #   colorful
-    #   #FA076B
-    #
-    # or:
-    #
-    #   monochrome
-    #   #808080
-    #
-    # Fish command substitution splits these into two elements.
-    # ══════════════════════════════════════════════════════════════
+    if total_hue_weight > 0:
+        dominant_bin = max(
+            range(BIN_COUNT),
+            key=lambda i: bins[i]
+        )
 
-    set theme_type $theme_result[1]
-    set source_color $theme_result[2]
+        dominant_hue = (
+            dominant_bin + 0.5
+        ) / BIN_COUNT
+    else:
+        dominant_bin = 0
+        dominant_hue = 0.0
 
-    echo "Theme type: $theme_type"
-    echo "Matugen source color: $source_color"
+    # DOMINANT HUE STRENGTH
+    dominant_weight = 0.0
 
+    if total_hue_weight > 0:
+        for offset in (-1, 0, 1):
+            index = (
+                dominant_bin + offset
+            ) % BIN_COUNT
 
-    # ══════════════════════════════════════════════════════════════
+            dominant_weight += bins[index]
+
+    dominant_hue_ratio = (
+        dominant_weight / total_hue_weight
+        if total_hue_weight > 0
+        else 0.0
+    )
+
+    # HUE DIVERSITY
+    occupied_bins = (
+        sum(
+            1
+            for value in bins
+            if value > total_hue_weight * 0.04
+        )
+        if total_hue_weight > 0
+        else 0
+    )
+
+    # WARM / COOL BALANCE
+    warm_weight = 0.0
+    cool_weight = 0.0
+
+    for p in palette:
+        if p['s'] < 0.10 or p['c'] < 12:
+            continue
+
+        hue = p['h'] * 360.0
+        weight = 0.5 + p['s']
+
+        # Warm: red -> orange -> yellow
+        if hue < 70 or hue >= 330:
+            warm_weight += weight
+
+        # Cool: cyan -> blue -> purple
+        elif 160 <= hue <= 300:
+            cool_weight += weight
+
+    if warm_weight + cool_weight > 0:
+        warm_ratio = warm_weight / (
+            warm_weight + cool_weight
+        )
+    else:
+        warm_ratio = 0.5
+
+    # FIND BEST SOURCE COLOR
+    source_candidates = []
+
+    for p in palette:
+        if p['s'] < 0.08:
+            continue
+
+        if p['v'] < 0.08:
+            continue
+
+        if p['v'] > 0.97 and p['s'] < 0.60:
+            continue
+
+        distance_from_dominant = hue_distance(
+            p['h'],
+            dominant_hue
+        )
+
+        hue_score = max(
+            0.0,
+            1.0 - (
+                distance_from_dominant / 0.50
+            )
+        )
+
+        saturation_score = min(
+            p['s'],
+            1.0
+        )
+
+        value_score = 1.0 - abs(
+            p['v'] - 0.55
+        )
+
+        background_distance = math.sqrt(
+            sum(
+                (
+                    rgb(p['hex'])[i]
+                    - rgb(background)[i]
+                ) ** 2
+                for i in range(3)
+            )
+        ) / 441.67
+
+        score = (
+            hue_score * 4.0
+            + saturation_score * 2.5
+            + value_score
+            + background_distance * 1.5
+        )
+
+        source_candidates.append(
+            (score, p)
+        )
+
+    if source_candidates:
+        source_candidates.sort(
+            key=lambda x: x[0],
+            reverse=True
+        )
+
+        source = source_candidates[0][1]
+    else:
+        source = palette[0]
+
+    source_color = source['hex']
+
+    # CLASSIFICATION
+    classification = 'balanced'
+
+    # MONOCHROME
+    if (
+        mean_saturation < 0.12
+        and mean_chroma < 22
+        and strong_color_ratio < 0.20
+    ):
+        classification = 'monochrome'
+
+    # DARK NEUTRAL
+    elif (
+        mean_saturation < 0.18
+        and mean_chroma < 30
+        and mean_luminance < 0.20
+    ):
+        classification = 'dark-neutral'
+
+    # MUTED
+    elif (
+        mean_saturation < 0.28
+        and mean_chroma < 55
+        and strong_color_ratio < 0.45
+    ):
+        classification = 'muted'
+
+    # SINGLE HUE
+    elif (
+        dominant_hue_ratio >= 0.62
+        and occupied_bins <= 4
+    ):
+        classification = 'single-hue'
+
+    # DUAL HUE
+    elif (
+        dominant_hue_ratio >= 0.40
+        and occupied_bins <= 7
+    ):
+        classification = 'dual-hue'
+
+    # HIGHLY COLORFUL
+    elif (
+        mean_saturation >= 0.50
+        and strong_color_ratio >= 0.50
+        and occupied_bins >= 7
+    ):
+        classification = 'highly-colorful'
+
+    # HIGH CONTRAST
+    elif (
+        mean_saturation >= 0.38
+        and strong_color_ratio >= 0.40
+        and (
+            max(p['y'] for p in palette)
+            - min(p['y'] for p in palette)
+        ) >= 0.65
+    ):
+        classification = 'high-contrast'
+
+    # BALANCED
+    else:
+        classification = 'balanced'
+
+    # MATUGEN SCHEME
+    if classification == 'monochrome':
+        scheme = 'scheme-monochrome'
+
+    elif classification == 'dark-neutral':
+        scheme = 'scheme-monochrome'
+
+    elif classification == 'muted':
+        scheme = 'scheme-neutral'
+
+    elif classification == 'single-hue':
+        scheme = 'scheme-tonal-spot'
+
+    elif classification == 'dual-hue':
+        scheme = 'scheme-fidelity'
+
+    elif classification == 'high-contrast':
+        scheme = 'scheme-fidelity'
+
+    elif classification == 'highly-colorful':
+        scheme = 'scheme-fruit-salad'
+
+    elif classification == 'balanced':
+        scheme = 'scheme-expressive'
+
+    else:
+        scheme = 'scheme-fidelity'
+
+    # OUTPUT
+    print(scheme)
+    print(source_color)
+    print(classification)
+
+    print(
+        'sat={:.3f} chroma={:.1f} '
+        'hue={:.3f} hue_ratio={:.3f} '
+        'bins={} warm={:.3f}'.format(
+            mean_saturation,
+            mean_chroma,
+            dominant_hue,
+            dominant_hue_ratio,
+            occupied_bins,
+            warm_ratio
+        )
+    )
+")
+
+    # READ ANALYSIS RESULT
+    set matugen_scheme $analysis_result[1]
+    set source_color $analysis_result[2]
+    set classification $analysis_result[3]
+
+    echo ""
+    echo "Wallpaper theme:"
+    echo "  Classification : $classification"
+    echo "  Matugen scheme : $matugen_scheme"
+    echo "  Source color   : $source_color"
+    echo ""
+
     # MATUGEN
-    # ══════════════════════════════════════════════════════════════
-
-    if test "$theme_type" = "monochrome"
-
-        echo "Using Matugen monochrome scheme"
-
-        matugen color hex "$source_color" \
-            -m dark \
-            -t scheme-monochrome
-
-    else
-
-        echo "Using normal Matugen scheme"
-
-        matugen color hex "$source_color" \
-            -m dark
-
-    end
+    matugen color hex "$source_color" \
+        -m dark \
+        -t "$matugen_scheme"
 end

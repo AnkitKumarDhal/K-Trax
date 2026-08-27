@@ -1,47 +1,47 @@
 # Base Foreground/Background
-set default-fg                  "#f1dedc"
-set default-bg                  "#1a1110"
+set default-fg                  "#e2e2e2"
+set default-bg                  "#131313"
 
 # Completions
-set completion-bg               "#534341"
-set completion-fg               "#d8c2bf"
-set completion-highlight-bg     "#5d3f3c"
-set completion-highlight-fg     "#ffdad6"
-set completion-group-bg         "#534341"
-set completion-group-fg         "#ffb3ac"
+set completion-bg               "#474747"
+set completion-fg               "#c6c6c6"
+set completion-highlight-bg     "#474747"
+set completion-highlight-fg     "#e2e2e2"
+set completion-group-bg         "#474747"
+set completion-group-fg         "#ffffff"
 
 # Statusbar
-set statusbar-fg                "#f1dedc"
-set statusbar-bg                "#1a1110"
+set statusbar-fg                "#e2e2e2"
+set statusbar-bg                "#131313"
 
 # Notifications
-set notification-bg             "#1a1110"
-set notification-fg             "#f1dedc"
+set notification-bg             "#131313"
+set notification-fg             "#e2e2e2"
 set notification-error-bg       "#93000a"
 set notification-error-fg       "#ffdad6"
-set notification-warning-bg     "#534341"
-set notification-warning-fg     "#e1c38c"
+set notification-warning-bg     "#474747"
+set notification-warning-fg     "#e2e2e2"
 
 # Inputbar
-set inputbar-fg                 "#f1dedc"
-set inputbar-bg                 "#1a1110"
+set inputbar-fg                 "#e2e2e2"
+set inputbar-bg                 "#131313"
 
 # Recolor (Invert/Recolor Mode)
 set recolor                     "true"
-set recolor-lightcolor          "#1a1110"
-set recolor-darkcolor           "#f1dedc"
+set recolor-lightcolor          "#131313"
+set recolor-darkcolor           "#e2e2e2"
 
 # Index
-set index-fg                    "#f1dedc"
-set index-bg                    "#1a1110"
-set index-active-fg             "#d8c2bf"
-set index-active-bg             "#534341"
+set index-fg                    "#e2e2e2"
+set index-bg                    "#131313"
+set index-active-fg             "#c6c6c6"
+set index-active-bg             "#474747"
 
 # Loading
-set render-loading-bg           "#1a1110"
-set render-loading-fg           "#f1dedc"
+set render-loading-bg           "#131313"
+set render-loading-fg           "#e2e2e2"
 
 # Highlights (Dynamic RGBA via Matugen set_alpha filter)
-set highlight-color             "rgba(93, 63, 60, 0.5)"
-set highlight-fg                "rgba(231, 189, 184, 0.5)"
-set highlight-active-color      "rgba(255, 179, 172, 0.5)"
+set highlight-color             "rgba(71, 71, 71, 0.5)"
+set highlight-fg                "rgba(198, 198, 198, 0.5)"
+set highlight-active-color      "rgba(255, 255, 255, 0.5)"

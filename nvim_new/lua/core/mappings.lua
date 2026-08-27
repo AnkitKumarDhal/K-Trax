@@ -146,9 +146,147 @@ map("n", "<leader>wc", function()
 end, { desc = "UI: Reload Pywal Colors" })
 
 -- ── Treesitter Incremental Selection ─────────────────────────────────────────
--- Normal mode: Enter visual mode and select the initial node
-map("n", "<CR>", "van", { desc = "Treesitter: Start Selection" })
--- Visual mode: Grow selection to the parent node
-map("x", "<CR>", "an", { desc = "Treesitter: Grow Selection" })
--- Visual mode: Shrink selection to the child node
-map("x", "<BS>", "in", { desc = "Treesitter: Shrink Selection" })
+local ts_selection = {}
+
+local function get_current_node()
+	local node = vim.treesitter.get_node({ bufnr = 0 })
+
+	if not node then
+		vim.notify("Treesitter: no node under cursor", vim.log.levels.WARN)
+		return nil
+	end
+
+	-- Ignore anonymous punctuation/tokens.
+	while node and not node:named() do
+		node = node:parent()
+	end
+
+	return node
+end
+
+local function select_node(node)
+	local start_row, start_col, end_row, end_col = node:range()
+	local line_count = vim.api.nvim_buf_line_count(0)
+
+	start_row = math.min(start_row, line_count - 1)
+	end_row = math.min(end_row, line_count - 1)
+
+	local start_line = vim.api.nvim_buf_get_lines(0, start_row, start_row + 1, false)[1] or ""
+
+	local end_line = vim.api.nvim_buf_get_lines(0, end_row, end_row + 1, false)[1] or ""
+
+	-- Treesitter's end position is exclusive.
+	local visual_end_row = end_row
+	local visual_end_col = end_col - 1
+
+	-- Node ending at column 0 means the actual last character
+	-- is on the previous line.
+	if end_col == 0 and end_row > start_row then
+		visual_end_row = end_row - 1
+
+		local previous_line = vim.api.nvim_buf_get_lines(0, visual_end_row, visual_end_row + 1, false)[1] or ""
+
+		visual_end_col = math.max(#previous_line - 1, 0)
+	end
+
+	start_col = math.min(start_col, math.max(#start_line - 1, 0))
+
+	local actual_end_line = vim.api.nvim_buf_get_lines(0, visual_end_row, visual_end_row + 1, false)[1] or ""
+
+	visual_end_col = math.min(math.max(visual_end_col, 0), math.max(#actual_end_line - 1, 0))
+
+	-- Always rebuild the visual selection from Normal mode.
+	-- This is important when expanding an existing selection.
+	vim.cmd("normal! \27")
+
+	vim.api.nvim_win_set_cursor(0, {
+		start_row + 1,
+		start_col,
+	})
+
+	vim.cmd("normal! v")
+
+	vim.api.nvim_win_set_cursor(0, {
+		visual_end_row + 1,
+		visual_end_col,
+	})
+end
+
+local function start_selection()
+	local node = get_current_node()
+
+	if not node then
+		return
+	end
+
+	local win = vim.api.nvim_get_current_win()
+
+	ts_selection[win] = {
+		nodes = { node },
+	}
+
+	select_node(node)
+end
+
+local function grow_selection()
+	local win = vim.api.nvim_get_current_win()
+	local state = ts_selection[win]
+
+	if not state or #state.nodes == 0 then
+		start_selection()
+		return
+	end
+
+	local current = state.nodes[#state.nodes]
+	local parent = current:parent()
+
+	-- Skip anonymous nodes.
+	while parent and not parent:named() do
+		parent = parent:parent()
+	end
+
+	if not parent then
+		vim.notify("Treesitter: already at root", vim.log.levels.INFO)
+		return
+	end
+
+	table.insert(state.nodes, parent)
+
+	select_node(parent)
+end
+
+local function shrink_selection()
+	local win = vim.api.nvim_get_current_win()
+	local state = ts_selection[win]
+
+	if not state or #state.nodes <= 1 then
+		return
+	end
+
+	table.remove(state.nodes)
+
+	select_node(state.nodes[#state.nodes])
+end
+
+-- Start / grow with Enter.
+map("n", "<CR>", start_selection, {
+	desc = "Treesitter: Start Selection",
+})
+
+map("x", "<CR>", grow_selection, {
+	desc = "Treesitter: Grow Selection",
+})
+
+-- Shrink with Backspace.
+map("x", "<BS>", shrink_selection, {
+	desc = "Treesitter: Shrink Selection",
+})
+
+-- Escape cancels the Treesitter selection state.
+map("x", "<Esc>", function()
+	local win = vim.api.nvim_get_current_win()
+	ts_selection[win] = nil
+	vim.cmd("normal! \27")
+end, {
+	desc = "Treesitter: Cancel Selection",
+})
