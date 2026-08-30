@@ -71,7 +71,7 @@ hl.config({
 		font_family = "SpaceMono Nerd Font",
 		animate_manual_resizes = true,
 		animate_mouse_windowdragging = true,
-		focus_on_activate = false,
+		focus_on_activate = true,
 		middle_click_paste = false,
 		vrr = 2,
 	},

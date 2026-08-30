@@ -99,6 +99,26 @@ title_info  = {{ fg = "{color2}" }}
 title_warn  = {{ fg = "{color3}" }}
 title_error = {{ fg = "{color1}" }}
 
+[git]
+unknown_sign   = ""
+ignored_sign   = "!"
+untracked_sign = "?"
+unstaged_sign  = "M"
+staged_sign    = "S"
+added_sign     = "+"
+deleted_sign   = "D"
+updated_sign   = "U"
+clean_sign     = " "
+
+unknown   = { fg = "{color8}" }
+ignored   = { fg = "{color8}" }
+untracked = { fg = "{color5}" }
+unstaged  = { fg = "{color3}" }
+staged    = { fg = "{color2}" }
+added     = { fg = "{color2}" }
+deleted   = { fg = "{color1}", bold = true }
+updated   = { fg = "{color1}", bold = true }
+
 [filetype]
 rules = [
     # Images (Yellow/Color3)
