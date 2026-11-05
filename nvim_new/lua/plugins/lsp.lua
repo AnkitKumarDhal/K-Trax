@@ -1,4 +1,6 @@
 -- ~/.config/nvim/lua/plugins/lsp.lua
+vim.env.KOTLIN_LSP_DIR = "/usr/share/kotlin/kotlin-lsp/"
+
 return {
 	-- ── Mason: installs LSP/formatter/linter binaries ─────────────────────────
 	{
@@ -83,6 +85,16 @@ return {
 
 			-- New API: vim.lsp.config + vim.lsp.enable (lspconfig v1.0+)
 			local servers = {
+				kotlin_lsp = {
+					root_dir = require("lspconfig.util").root_pattern(
+						"settings.gradle",
+						"settings.gradle.kts",
+						"build.gradle.kts"
+					),
+				},
+				jdtls = {
+					root_dir = require("lspconfig.util").root_pattern("settings.gradle", "build.gradle"),
+				},
 				html = {},
 				cssls = {},
 				jsonls = {},
@@ -138,6 +150,14 @@ return {
 						},
 					},
 				},
+				["qml-language-server"] = {
+					cmd = { "qml-language-server" },
+					filetypes = { "qml" },
+					root_markers = {
+						"shell.qml",
+						".git",
+					},
+				},
 			}
 
 			for server, extra_opts in pairs(servers) do
@@ -188,6 +208,18 @@ return {
 		config = function(_, opts)
 			require("nvim-navic").setup(opts)
 			vim.o.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}"
+		end,
+	},
+
+	{
+		"AlexandrosAlexiou/kotlin.nvim",
+		dependencies = {
+			"neovim/nvim-lspconfig",
+			"williamboman/mason.nvim",
+		},
+		ft = "kotlin",
+		config = function()
+			require("kotlin").setup({})
 		end,
 	},
 }

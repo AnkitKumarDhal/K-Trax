@@ -86,10 +86,15 @@ hl.config({
 	render = {
 		new_render_scheduling = true,
 		cm_auto_hdr = 2,
+		direct_scanout = 1,
 	},
 
 	cursor = {
 		warp_on_change_workspace = true,
+	},
+
+	debug = {
+		vfr = true,
 	},
 })
 

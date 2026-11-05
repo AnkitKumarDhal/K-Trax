@@ -8,4 +8,4 @@ SETUVAR _fisher_catppuccin_2F_fish_files:\x7e/\x2econfig/fish/themes/Catppuccin\
 SETUVAR _fisher_plugins:catppuccin/fish
 SETUVAR _fisher_upgraded_to_4_4:\x1d
 SETUVAR fish_greeting:\x1d
-SETUVAR fish_user_paths:/home/niggatron/\x2ecargo/bin\x1e/home/mizx/\x2elocal/share/flutter/bin\x1e/home/mizx/\x2epyenv/bin
+SETUVAR fish_user_paths:/home/niggatron/Android/Sdk/platform\x2dtools\x1e/home/niggatron/Android/Sdk/emulator\x1e/opt/android\x2dsdk/platform\x2dtools\x1e/home/niggatron/\x2emimocode/bin\x1e/home/niggatron/\x2ecargo/bin\x1e/home/mizx/\x2elocal/share/flutter/bin\x1e/home/mizx/\x2epyenv/bin

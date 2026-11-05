@@ -23,10 +23,35 @@ return {
 				"markdown_inline",
 				"regex",
 				"comment",
+				"qmljs",
 			}
 
 			-- Install missing parsers asynchronously.
 			ts.install(parsers)
+
+			local qml_highlights = {
+				["@keyword.qmljs"] = "Keyword",
+				["@keyword.import.qmljs"] = "PreProc",
+				["@keyword.modifier.qmljs"] = "Keyword",
+				["@keyword.type.qmljs"] = "Type",
+
+				["@type.qmljs"] = "Type",
+				["@type.builtin.qmljs"] = "Type",
+
+				["@function.qmljs"] = "Function",
+				["@variable.qmljs"] = "Identifier",
+
+				["@property.qmljs"] = "Special",
+				["@module.qmljs"] = "PreProc",
+				["@attribute.qmljs"] = "PreProc",
+
+				["@operator.qmljs"] = "Operator",
+				["@punctuation.bracket.qmljs"] = "Delimiter",
+			}
+
+			for group, target in pairs(qml_highlights) do
+				vim.api.nvim_set_hl(0, group, { link = target })
+			end
 
 			local function setup_treesitter(buf)
 				if not vim.api.nvim_buf_is_valid(buf) then
@@ -59,11 +84,13 @@ return {
 
 				vim.treesitter.start(buf, lang)
 
-				vim.api.nvim_set_option_value(
-					"indentexpr",
-					"v:lua.require'nvim-treesitter'.indentexpr()",
-					{ buf = buf }
-				)
+				if lang ~= "qmljs" then
+					vim.api.nvim_set_option_value(
+						"indentexpr",
+						"v:lua.require'nvim-treesitter'.indentexpr()",
+						{ buf = buf }
+					)
+				end
 
 				for _, win in ipairs(vim.fn.win_findbuf(buf)) do
 					vim.api.nvim_set_option_value("foldmethod", "expr", { win = win })

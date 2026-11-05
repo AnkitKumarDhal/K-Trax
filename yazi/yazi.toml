@@ -34,7 +34,7 @@ edit = [
 	{ run = 'code -w %*', block = true,  desc = "code (block)",   for = "windows" },
 ]
 pdff = [
-  { run = 'zathura --config-dir=/home/mizx/.config %s', orphan = true, desc = "Zathura PDF", for = 'unix'},
+    { run = 'zathura --config-dir=/home/mizx/.config %s', orphan = true, desc = "Zathura PDF", for = 'unix'},
 ]
 open = [
 	{ run = 'xdg-open %s1', orphan = true, desc = "Open", for = "linux" },
@@ -48,11 +48,11 @@ reveal = [
 	{ run = '''exiftool %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
 ]
 extract = [
-  { run = 'ark --batch --autodestination --autosubfolder %s', desc = "Extract", for = "linux"},
+    { run = 'ark --batch --autodestination --autosubfolder %s', desc = "Extract", for = "linux"},
 ]
 play = [
 	{ run = 'mpv --force-window %s', orphan = true, for = "unix" },
-  { run = 'vlc %s', orphan = true, for = "unix" },
+    { run = 'vlc %s', orphan = true, for = "unix" },
 	{ run = 'mpv --force-window %*', orphan = true, for = "windows" },
 	{ run = '''mediainfo %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]

@@ -31,3 +31,7 @@ post_hook   = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings
 input_path = '~/.config/matugen/templates/gtk-colors.css'
 output_path = '~/.config/gtk-4.0/colors.css'
 post_hook = 'gsettings set org.gnome.desktop.interface color-scheme "prefer-light"; sleep 0.05; gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"'
+
+[templates.zapfast]
+input_path  = "~/.config/matugen/templates/zapfast.json.hbs"
+output_path = "~/.config/zapfast/themes/Velox-Q.json"

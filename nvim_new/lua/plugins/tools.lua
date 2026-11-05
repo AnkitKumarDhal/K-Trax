@@ -18,6 +18,14 @@ return {
 					json = { "prettier" },
 					jsonc = { "prettier" },
 					markdown = { "prettier" },
+					qml = { "qmlformat" },
+				},
+				formatters = {
+					qmlformat = {
+						command = "/usr/lib/qt6/bin/qmlformat",
+						args = { "-i", "$FILENAME" },
+						stdin = false,
+					},
 				},
 				format_on_save = function(bufnr)
 					if vim.b[bufnr].autoformat == false then
@@ -27,6 +35,16 @@ return {
 				end,
 			})
 		end,
+
+		opts = {
+			formatters_by_ft = {
+				kotlin = { "ktlint" },
+			},
+			format_on_save = {
+				timeout_ms = 1000,
+				lsp_fallback = true,
+			},
+		},
 	},
 
 	-- ── Toggleterm ────────────────────────────────────────────────────────────
