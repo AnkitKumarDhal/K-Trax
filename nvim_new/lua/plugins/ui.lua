@@ -479,7 +479,7 @@ return {
 			on_attach = function(bufnr)
 				local gs = package.loaded.gitsigns
 				local function bmap(mode, l, r, desc)
-					vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
+					vim.keymap.set(mode, l, r, { buf = bufnr, desc = desc })
 				end
 				bmap("n", "]c", gs.next_hunk, "Git: Next Hunk")
 				bmap("n", "[c", gs.prev_hunk, "Git: Prev Hunk")

@@ -56,7 +56,7 @@ return {
 				ensure_installed = {
 					"html",
 					"cssls",
-					"ts_ls",
+					"tsc",
 					"tailwindcss",
 					"eslint",
 					"emmet_language_server",
@@ -95,10 +95,22 @@ return {
 				jdtls = {
 					root_dir = require("lspconfig.util").root_pattern("settings.gradle", "build.gradle"),
 				},
+				rust_analyzer = {
+					settings = {
+						["rust-analyzer"] = {
+							check = {
+								targets = {
+									"x86_64-pc-windows-msvc",
+									"x86_64-unknown-linux-gnu",
+								},
+							},
+						},
+					},
+				},
 				html = {},
 				cssls = {},
 				jsonls = {},
-				ts_ls = {
+				tsc = {
 					settings = {
 						typescript = {
 							inlayHints = {
@@ -178,6 +190,16 @@ return {
 				underline = true,
 				update_in_insert = false,
 				severity_sort = true,
+				jump = {
+					on_jump = function(diagnostic, bufnr)
+						if diagnostic then
+							vim.diagnostic.open_float({
+								bufnr = bufnr,
+								border = "rounded",
+							})
+						end
+					end,
+				},
 				float = {
 					border = "rounded",
 					source = "always",
@@ -185,10 +207,6 @@ return {
 					prefix = "",
 				},
 			})
-
-			vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-			vim.lsp.handlers["textDocument/signatureHelp"] =
-				vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
 		end,
 	},
 	-- ── Breadcrumbs ───────────────────────────────────────────────────────────
