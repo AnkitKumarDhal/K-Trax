@@ -19,12 +19,16 @@ return {
 					jsonc = { "prettier" },
 					markdown = { "prettier" },
 					qml = { "qmlformat" },
+					python = { "black" },
 				},
 				formatters = {
 					qmlformat = {
 						command = "/usr/lib/qt6/bin/qmlformat",
 						args = { "-i", "$FILENAME" },
 						stdin = false,
+					},
+					black = {
+						prepend_args = { "--line-length", "145" },
 					},
 				},
 				format_on_save = function(bufnr)
