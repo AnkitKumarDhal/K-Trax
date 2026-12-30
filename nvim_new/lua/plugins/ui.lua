@@ -7,7 +7,6 @@ return {
 		config = function()
 			local heirline = require("heirline")
 			local conditions = require("heirline.conditions")
-			local utils = require("heirline.utils")
 
 			local c = require("core.colors").colors
 			local mode_names = {
@@ -166,11 +165,6 @@ return {
 			local Align = { provider = "%=" }
 			local Space = { provider = " " }
 
-			-- Separator components
-			local function sep_right(from_hl, to_hl)
-				return { provider = "", hl = { fg = from_hl, bg = to_hl } }
-			end
-
 			local ModeSep = {
 				provider = "",
 				hl = function(self)
@@ -221,166 +215,9 @@ return {
 				Ruler,
 				RulerSepRight, -- closing wedge after ruler
 			}
-			-- ── TABLINE ──────────────────────────────────────────────────────
-
-			local TablineBufferBlock = {
-				init = function(self)
-					self.filename = vim.api.nvim_buf_get_name(self.bufnr)
-					self.is_active = self.bufnr == vim.api.nvim_get_current_buf()
-					self.is_modified = vim.bo[self.bufnr].modified
-				end,
-				hl = function(self)
-					if self.is_active then
-						return "HeirlineTabBufActive"
-					elseif self.is_modified then
-						return "HeirlineTabBufModified"
-					else
-						return "HeirlineTabBufInactive"
-					end
-				end,
-				-- icon
-				{
-					init = function(self)
-						local ext = vim.fn.fnamemodify(self.filename, ":e")
-						self.icon = require("nvim-web-devicons").get_icon(self.filename, ext, { default = true })
-					end,
-					provider = function(self)
-						return " " .. (self.icon or "") .. " "
-					end,
-				},
-				-- name
-				{
-					provider = function(self)
-						if self.filename == "" then
-							return "[No Name]"
-						end
-						return vim.fn.fnamemodify(self.filename, ":t")
-					end,
-				},
-				-- modified dot
-				{
-					provider = function(self)
-						return self.is_modified and " ●" or ""
-					end,
-				},
-				-- close button — hl is now conditional so it stays inside the tab's bg
-				{
-					provider = "  ",
-					hl = function(self)
-						if self.is_active then
-							return "HeirlineTabBufCloseActive"
-						else
-							return "HeirlineTabBufCloseInactive"
-						end
-					end,
-					on_click = {
-						callback = function(_, minwid)
-							vim.schedule(function()
-								local cur = minwid
-								-- Only switch if this is the currently displayed buffer
-								if vim.api.nvim_get_current_buf() == cur then
-									local listed = vim.tbl_filter(function(b)
-										return vim.bo[b].buflisted and b ~= cur
-									end, vim.api.nvim_list_bufs())
-									if #listed > 0 then
-										vim.api.nvim_set_current_buf(listed[#listed])
-									else
-										vim.cmd("enew")
-									end
-								end
-								pcall(vim.api.nvim_buf_delete, cur, { force = false })
-								vim.cmd.redrawtabline()
-							end)
-						end,
-						minwid = function(self)
-							return self.bufnr
-						end,
-						name = "heirline_tabline_close_buf",
-					},
-				},
-				on_click = {
-					callback = function(_, minwid)
-						vim.api.nvim_win_set_buf(0, minwid)
-					end,
-					minwid = function(self)
-						return self.bufnr
-					end,
-					name = "heirline_tabline_select_buf",
-				},
-				{
-					provider = " │ ",
-					hl = "HeirlineTabSeparator",
-				},
-			}
-
-			local TablineBufferList = utils.make_buflist(TablineBufferBlock)
-
-			local TabPages = {
-				condition = function()
-					return #vim.api.nvim_list_tabpages() > 1
-				end,
-				utils.make_tablist({
-					provider = function(self)
-						return "%" .. self.tabnr .. "T " .. self.tabnr .. " %T"
-					end,
-					hl = function(self)
-						return self.is_active and "HeirlineTabpageActive" or "HeirlineTabpageInactive"
-					end,
-				}),
-			}
-
-			-- Offset block: fills the space above nvim-tree so tabs start
-			-- at the same x position as the file content
-			local TablineOffset = {
-				condition = function(self)
-					-- find the leftmost window
-					local wins = vim.api.nvim_tabpage_list_wins(0)
-					table.sort(wins, function(a, b)
-						return vim.api.nvim_win_get_position(a)[2] < vim.api.nvim_win_get_position(b)[2]
-					end)
-					local leftwin = wins[1]
-					local buf = vim.api.nvim_win_get_buf(leftwin)
-					if vim.bo[buf].filetype == "NvimTree" then
-						self.winid = leftwin
-						return true
-					end
-				end,
-				provider = function(self)
-					local width = vim.api.nvim_win_get_width(self.winid) -- +1 for separator
-					local title = "Files"
-					local pad = math.max(0, math.floor((width - #title) / 2))
-					return string.rep(" ", pad) .. title .. string.rep(" ", width - pad - #title)
-				end,
-				hl = "HeirlineTablineOffset",
-			}
-
-			local TabLine = {
-				TablineOffset,
-				-- separator between Files label and first buffer tab
-				{
-					condition = function()
-						-- only show when nvim-tree is open (same condition as offset)
-						local wins = vim.api.nvim_tabpage_list_wins(0)
-						table.sort(wins, function(a, b)
-							return vim.api.nvim_win_get_position(a)[2] < vim.api.nvim_win_get_position(b)[2]
-						end)
-						local buf = vim.api.nvim_win_get_buf(wins[1])
-						return vim.bo[buf].filetype == "NvimTree"
-					end,
-					provider = "│",
-					hl = "HeirlineTabSep",
-				},
-				TablineBufferList,
-				{ provider = "%=" },
-				TabPages,
-			}
-
 			heirline.setup({
 				statusline = StatusLine,
-				tabline = TabLine,
 			})
-
-			vim.opt.showtabline = 2
 		end,
 	},
 

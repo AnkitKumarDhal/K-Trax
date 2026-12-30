@@ -22,23 +22,23 @@ M.colors = {
 	cmt = "#7E8AA3",
 
 	-- Main accents
-	red = "#DB6E83",
-	green = "#79C6A5",
-	yellow = "#E0BD70",
-	blue = "#779CE0",
-	magenta = "#B48BCF",
-	cyan = "#69B9C8",
-	orange = "#DE9A70",
-	pink = "#D985A2",
+	red = "#E06980",
+	green = "#73CCA6",
+	yellow = "#E5BF6B",
+	blue = "#729BE5",
+	magenta = "#B586D4",
+	cyan = "#63BDCE",
+	orange = "#E3996B",
+	pink = "#DE80A1",
 
 	-- Bright variants
 	brblack = "#52617A",
-	brred = "#E88B9B",
-	brgreen = "#96D6B9",
-	bryellow = "#EACD8F",
-	brblue = "#96B4E8",
-	brmagenta = "#C8A6DB",
-	brcyan = "#8ACDD5",
+	brred = "#EC8798",
+	brgreen = "#92DAB9",
+	bryellow = "#EECE8B",
+	brblue = "#92B3EC",
+	brmagenta = "#C9A2DF",
+	brcyan = "#85D1DA",
 	brwhite = "#F3F6FC",
 }
 
