@@ -33,7 +33,7 @@ return {
 				max_name_length = 24,
 				max_prefix_length = 15,
 				truncate_names = true,
-				tab_size = 20,
+				tab_size = 16,
 
 				diagnostics = false,
 
@@ -144,6 +144,25 @@ return {
 				close_button_selected = {
 					fg = c.red,
 					bg = c.surface_high,
+				},
+
+				-- Duplicate filename prefixes
+				duplicate = {
+					fg = c.muted,
+					bg = c.surface,
+					italic = true,
+				},
+
+				duplicate_visible = {
+					fg = c.muted,
+					bg = c.surface,
+					italic = true,
+				},
+
+				duplicate_selected = {
+					fg = c.subtle,
+					bg = c.surface_high,
+					italic = true,
 				},
 
 				-- NvimTree offset separator
