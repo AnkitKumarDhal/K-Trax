@@ -297,7 +297,7 @@ return {
 						end,
 						name = "heirline_tabline_close_buf",
 					},
-				}, -- right cap — visually closes the tab shape
+				},
 				on_click = {
 					callback = function(_, minwid)
 						vim.api.nvim_win_set_buf(0, minwid)
@@ -309,11 +309,7 @@ return {
 				},
 			}
 
-			local TablineBufferList = utils.make_buflist(
-				TablineBufferBlock,
-				{ provider = "  │  ", hl = "HeirlineTabSeparator" },
-				{ provider = " ", hl = "HeirlineTabBufInactive" }
-			)
+			local TablineBufferList = utils.make_buflist(TablineBufferBlock)
 
 			local TabPages = {
 				condition = function()
@@ -351,7 +347,7 @@ return {
 					local pad = math.max(0, math.floor((width - #title) / 2))
 					return string.rep(" ", pad) .. title .. string.rep(" ", width - pad - #title)
 				end,
-				hl = "HeirlineTabBufInactive",
+				hl = "HeirlineTablineOffset",
 			}
 
 			local TabLine = {
@@ -407,8 +403,11 @@ return {
 			actions = { open_file = { resize_window = true } },
 			renderer = {
 				root_folder_label = false,
-				highlight_git = true,
-				highlight_opened_files = "none",
+				highlight_git = "all",
+				highlight_opened_files = "name",
+				highlight_modified = "all",
+				highlight_hidden = "icon",
+				highlight_diagnostics = "icon",
 				indent_markers = { enable = true },
 				icons = {
 					show = { git = true, file = true, folder = true, folder_arrow = true },
@@ -517,5 +516,174 @@ return {
 		end,
 	},
 
-	{ "nvim-tree/nvim-web-devicons", lazy = true },
+	{
+		"nvim-tree/nvim-web-devicons",
+		lazy = true,
+
+		opts = {
+			color_icons = true,
+			default = true,
+			strict = true,
+			variant = "dark",
+
+			override_by_extension = {
+				-- Systems / backend
+				rs = {
+					icon = "",
+					color = "#FF7043",
+					name = "Rust",
+				},
+
+				lua = {
+					icon = "",
+					color = "#5599FF",
+					name = "Lua",
+				},
+
+				py = {
+					icon = "",
+					color = "#FFD43B",
+					name = "Python",
+				},
+
+				go = {
+					icon = "",
+					color = "#00ADD8",
+					name = "Go",
+				},
+
+				-- Web development
+				js = {
+					icon = "",
+					color = "#F7DF1E",
+					name = "JavaScript",
+				},
+
+				jsx = {
+					icon = "",
+					color = "#61DAFB",
+					name = "React",
+				},
+
+				ts = {
+					icon = "",
+					color = "#3178C6",
+					name = "TypeScript",
+				},
+
+				tsx = {
+					icon = "",
+					color = "#56B6C2",
+					name = "TSX",
+				},
+
+				html = {
+					icon = "",
+					color = "#F06529",
+					name = "HTML",
+				},
+
+				css = {
+					icon = "",
+					color = "#2965F1",
+					name = "CSS",
+				},
+
+				-- Data / configuration
+				json = {
+					icon = "",
+					color = "#E5B52B",
+					name = "JSON",
+				},
+
+				toml = {
+					icon = "",
+					color = "#C678DD",
+					name = "TOML",
+				},
+
+				yaml = {
+					icon = "",
+					color = "#CB70D7",
+					name = "YAML",
+				},
+
+				yml = {
+					icon = "",
+					color = "#CB70D7",
+					name = "YAML",
+				},
+
+				-- Shell
+				sh = {
+					icon = "",
+					color = "#56B870",
+					name = "Shell",
+				},
+
+				fish = {
+					icon = "",
+					color = "#7CCBA2",
+					name = "Fish",
+				},
+
+				-- Media
+				png = {
+					icon = "󰸭",
+					color = "#D16DCA",
+					name = "PNG",
+				},
+
+				jpg = {
+					icon = "󰈥",
+					color = "#D16DCA",
+					name = "JPG",
+				},
+
+				webp = {
+					icon = "󰈥",
+					color = "#D16DCA",
+					name = "WebP",
+				},
+
+				pdf = {
+					icon = "",
+					color = "#EF476F",
+					name = "PDF",
+				},
+			},
+
+			override_by_filename = {
+				["Cargo.toml"] = {
+					icon = "",
+					color = "#FF7043",
+					name = "CargoToml",
+				},
+
+				["Cargo.lock"] = {
+					icon = "",
+					color = "#E5B52B",
+					name = "CargoLock",
+				},
+
+				["Makefile"] = {
+					icon = "",
+					color = "#C678DD",
+					name = "Makefile",
+				},
+
+				["Dockerfile"] = {
+					icon = "󰡨",
+					color = "#2496ED",
+					name = "Dockerfile",
+				},
+
+				[".gitignore"] = {
+					icon = "",
+					color = "#F1502F",
+					name = "GitIgnore",
+				},
+			},
+		},
+	},
 }

@@ -22,24 +22,22 @@ M.colors = {
 	cmt = "#7E8AA3",
 
 	-- Main accents
-	red = "#F17B78",
-	green = "#A6E3A1",
-	yellow = "#F9E2AF",
-	blue = "#82AAFF",
-	magenta = "#C792EA",
-	cyan = "#89DDFF",
-	orange = "#FFAB70",
-	pink = "#F5A9D0",
-	white = "#DCE7F5",
+	red = "#EF476F",
+	green = "#2DD4A0",
+	yellow = "#F4C542",
+	blue = "#4F8CFF",
+	magenta = "#C65CFF",
+	cyan = "#21C7D9",
+	orange = "#FF914D",
+	pink = "#FF5D9E",
 
 	-- Bright accents
 	brblack = "#52617A",
-	brred = "#F1738A",
-	brgreen = "#B8F28F",
-	bryellow = "#FFE7A6",
-	brblue = "#A2C1FF",
-	brmagenta = "#D7A8FF",
-	brcyan = "#A3EAFF",
+	brred = "#FF6685",
+	brgreen = "#5BE7B0",
+	bryellow = "#FFD15C",
+	brblue = "#78A9FF",
+	brmagenta = "#DA80FF",
 	brwhite = "#F3F6FC",
 }
 
@@ -201,6 +199,41 @@ function M.apply()
 	hi(0, "NvimTreeGitNew", { fg = c.green })
 	hi(0, "NvimTreeGitDeleted", { fg = c.red })
 
+	hi(0, "NvimTreeFolderName", { fg = c.blue })
+	hi(0, "NvimTreeEmptyFolderName", { fg = c.subtle })
+	hi(0, "NvimTreeOpenedFolderName", { fg = c.cyan, bold = true })
+	hi(0, "NvimTreeSymlinkFolderName", { fg = c.cyan })
+	hi(0, "NvimTreeRootFolder", { fg = c.magenta, bold = true })
+	hi(0, "NvimTreeFolderIcon", { fg = c.blue })
+	hi(0, "NvimTreeOpenedFolderIcon", { fg = c.cyan })
+	hi(0, "NvimTreeClosedFolderIcon", { fg = c.blue })
+
+	hi(0, "NvimTreeExecFile", { fg = c.green, bold = true })
+	hi(0, "NvimTreeImageFile", { fg = c.magenta })
+	hi(0, "NvimTreeSpecialFile", { fg = c.yellow })
+	hi(0, "NvimTreeSymlink", { fg = c.cyan, italic = true })
+
+	hi(0, "NvimTreeGitNewIcon", { fg = c.green })
+	hi(0, "NvimTreeGitStagedIcon", { fg = c.green })
+	hi(0, "NvimTreeGitDirtyIcon", { fg = c.orange })
+	hi(0, "NvimTreeGitDeletedIcon", { fg = c.red })
+	hi(0, "NvimTreeGitRenamedIcon", { fg = c.cyan })
+	hi(0, "NvimTreeGitIgnoredIcon", { fg = c.subtle })
+	hi(0, "NvimTreeGitMergeIcon", { fg = c.magenta })
+
+	hi(0, "NvimTreeGitFileNewHL", { fg = c.green })
+	hi(0, "NvimTreeGitFileStagedHL", { fg = c.green })
+	hi(0, "NvimTreeGitFileDirtyHL", { fg = c.orange })
+	hi(0, "NvimTreeGitFileDeletedHL", { fg = c.red })
+	hi(0, "NvimTreeGitFileRenamedHL", { fg = c.cyan })
+	hi(0, "NvimTreeGitFileIgnoredHL", { fg = c.subtle })
+	hi(0, "NvimTreeGitFileMergeHL", { fg = c.magenta })
+
+	hi(0, "NvimTreeModifiedIcon", { fg = c.yellow })
+	hi(0, "NvimTreeModifiedFileHL", { fg = c.yellow })
+	hi(0, "NvimTreeOpenedHL", { fg = c.cyan })
+	hi(0, "NvimTreeHiddenIcon", { fg = c.subtle })
+
 	-- ── Indent blankline ───────────────────────────────────────────
 
 	hi(0, "IblIndent", { fg = "#263044" })
@@ -242,13 +275,16 @@ function M.apply()
 	hi(0, "HeirlineLSP", { fg = c.cyan, bg = c.surface })
 	hi(0, "HeirlinePos", { fg = c.foreground, bg = c.surface_alt })
 	hi(0, "HeirlinePosEnd", { fg = c.background, bg = c.blue, bold = true })
-	hi(0, "HeirlineTabBufActive", { fg = "#E6F0FF", bg = "#192740", bold = true })
-	hi(0, "HeirlineTabBufInactive", { fg = "#91A0BA", bg = "#0B101A" })
-	hi(0, "HeirlineTabBufModified", { fg = "#F9C878", bg = "#0B101A" })
-	hi(0, "HeirlineTabBufCloseActive", { fg = "#FF7890", bg = "#192740" })
-	hi(0, "HeirlineTabBufCloseInactive", { fg = "#64748B", bg = "#0B101A" })
-	hi(0, "HeirlineTabSeparator", { fg = "#26344B", bg = "#000000" })
-	hi(0, "HeirlineTabSep", { fg = "#26344B", bg = "#000000" })
+	hi(0, "HeirlineTabBufActive", { fg = "#EAF2FF", bg = "#172B49", bold = true })
+	hi(0, "HeirlineTabBufInactive", { fg = "#9AADC9", bg = "#0D1727" })
+	hi(0, "HeirlineTabBufModified", { fg = "#F4C542", bg = "#0D1727" })
+	hi(0, "HeirlineTabBufCloseActive", { fg = "#FF6685", bg = "#172B49" })
+	hi(0, "HeirlineTabBufCloseInactive", { fg = "#D45A75", bg = "#0D1727" })
+	hi(0, "HeirlineTabSeparator", { fg = "#526D91", bg = "#000000" })
+	hi(0, "HeirlineTabSep", { fg = "#526D91", bg = "#000000" })
+	hi(0, "HeirlineTablineOffset", { fg = "#9AADC9", bg = "#000000" })
+	hi(0, "TabLine", { fg = "#9AADC9", bg = "#000000" })
+	hi(0, "TabLineFill", { bg = "#000000" })
 	hi(0, "HeirlineSepModeToBlack", { fg = c.green, bg = c.surface })
 	hi(0, "HeirlineSepInsertToBlack", { fg = c.blue, bg = c.surface })
 	hi(0, "HeirlineSepVisualToBlack", { fg = c.magenta, bg = c.surface })
