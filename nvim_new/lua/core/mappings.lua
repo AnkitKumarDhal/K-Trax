@@ -147,11 +147,6 @@ map("v", "p", '"_dP', { desc = "Edit: Paste Without Yank" })
 map("n", "<leader>n", "<cmd>set nu!<cr>", { desc = "UI: Toggle Line Numbers" })
 map("n", "<leader>rn", "<cmd>set rnu!<cr>", { desc = "UI: Toggle Relative Numbers" })
 map("n", "<leader>ch", "<cmd>NvCheatsheet<cr>", { desc = "UI: Cheatsheet" })
--- Reload colors from pywal/matugen
-map("n", "<leader>wc", function()
-	require("core.colors").apply()
-	print("Colors reloaded from pywal/matugen palette")
-end, { desc = "UI: Reload Pywal Colors" })
 
 -- ── Treesitter Incremental Selection ─────────────────────────────────────────
 local ts_selection = {}

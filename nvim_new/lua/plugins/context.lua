@@ -25,7 +25,7 @@ return {
 				trim_scope = "outer",
 
 				-- Separate the pinned context from the actual buffer.
-				separator = "─",
+				separator = "",
 
 				zindex = 20,
 			})

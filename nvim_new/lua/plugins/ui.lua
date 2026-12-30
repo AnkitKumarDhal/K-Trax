@@ -298,18 +298,6 @@ return {
 						name = "heirline_tabline_close_buf",
 					},
 				}, -- right cap — visually closes the tab shape
-				{
-					provider = "", -- U+E0B0 powerline right arrow — acts as end cap
-					hl = function(self)
-						if self.is_active then
-							return { fg = c.blue, bg = c.black }
-						elseif self.is_modified then
-							return { fg = c.brblack, bg = c.black }
-						else
-							return { fg = c.brblack, bg = c.black }
-						end
-					end,
-				},
 				on_click = {
 					callback = function(_, minwid)
 						vim.api.nvim_win_set_buf(0, minwid)
@@ -323,7 +311,7 @@ return {
 
 			local TablineBufferList = utils.make_buflist(
 				TablineBufferBlock,
-				{ provider = " ", hl = "HeirlineTabBufInactive" },
+				{ provider = "  │  ", hl = "HeirlineTabSeparator" },
 				{ provider = " ", hl = "HeirlineTabBufInactive" }
 			)
 
@@ -358,7 +346,7 @@ return {
 					end
 				end,
 				provider = function(self)
-					local width = vim.api.nvim_win_get_width(self.winid) + 1 -- +1 for separator
+					local width = vim.api.nvim_win_get_width(self.winid) -- +1 for separator
 					local title = "Files"
 					local pad = math.max(0, math.floor((width - #title) / 2))
 					return string.rep(" ", pad) .. title .. string.rep(" ", width - pad - #title)
