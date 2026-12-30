@@ -1,104 +1,104 @@
 return {
     image = "Null",
 
-    background = "0xff131313",
+    background = "0xff18120b",
 
     error = "0xffffb4ab",
 
     error_container = "0xff93000a",
 
-    inverse_on_surface = "0xff303030",
+    inverse_on_surface = "0xff362f27",
 
-    inverse_primary = "0xff5e5e5e",
+    inverse_primary = "0xff815511",
 
-    inverse_surface = "0xffe2e2e2",
+    inverse_surface = "0xffede0d4",
 
-    on_background = "0xffe2e2e2",
+    on_background = "0xffede0d4",
 
     on_error = "0xff690005",
 
     on_error_container = "0xffffdad6",
 
-    on_primary = "0xff1b1b1b",
+    on_primary = "0xff462b00",
 
-    on_primary_container = "0xff000000",
+    on_primary_container = "0xffffddb5",
 
-    on_primary_fixed = "0xffffffff",
+    on_primary_fixed = "0xff2a1800",
 
-    on_primary_fixed_variant = "0xffe2e2e2",
+    on_primary_fixed_variant = "0xff643f00",
 
-    on_secondary = "0xff1b1b1b",
+    on_secondary = "0xff3e2d16",
 
-    on_secondary_container = "0xffe2e2e2",
+    on_secondary_container = "0xfffbdebc",
 
-    on_secondary_fixed = "0xff1b1b1b",
+    on_secondary_fixed = "0xff271905",
 
-    on_secondary_fixed_variant = "0xff3b3b3b",
+    on_secondary_fixed_variant = "0xff57432b",
 
-    on_surface = "0xffe2e2e2",
+    on_surface = "0xffede0d4",
 
-    on_surface_variant = "0xffc6c6c6",
+    on_surface_variant = "0xffd3c4b4",
 
-    on_tertiary = "0xff1b1b1b",
+    on_tertiary = "0xff253514",
 
-    on_tertiary_container = "0xff000000",
+    on_tertiary_container = "0xffd5eaba",
 
-    on_tertiary_fixed = "0xffffffff",
+    on_tertiary_fixed = "0xff111f03",
 
-    on_tertiary_fixed_variant = "0xffe2e2e2",
+    on_tertiary_fixed_variant = "0xff3b4c29",
 
-    outline = "0xff919191",
+    outline = "0xff9c8e80",
 
-    outline_variant = "0xff474747",
+    outline_variant = "0xff4f4539",
 
-    primary = "0xffffffff",
+    primary = "0xfff6bc70",
 
-    primary_container = "0xffd4d4d4",
+    primary_container = "0xff643f00",
 
-    primary_fixed = "0xff5e5e5e",
+    primary_fixed = "0xffffddb5",
 
-    primary_fixed_dim = "0xff474747",
+    primary_fixed_dim = "0xfff6bc70",
 
     scrim = "0xff000000",
 
-    secondary = "0xffc6c6c6",
+    secondary = "0xffdec2a2",
 
-    secondary_container = "0xff474747",
+    secondary_container = "0xff57432b",
 
-    secondary_fixed = "0xffc6c6c6",
+    secondary_fixed = "0xfffbdebc",
 
-    secondary_fixed_dim = "0xffababab",
+    secondary_fixed_dim = "0xffdec2a2",
 
     shadow = "0xff000000",
 
-    source_color = "0xff665353",
+    source_color = "0xffd89f51",
 
-    surface = "0xff131313",
+    surface = "0xff18120b",
 
-    surface_bright = "0xff393939",
+    surface_bright = "0xff3f3830",
 
-    surface_container = "0xff1f1f1f",
+    surface_container = "0xff251f17",
 
-    surface_container_high = "0xff2a2a2a",
+    surface_container_high = "0xff302921",
 
-    surface_container_highest = "0xff353535",
+    surface_container_highest = "0xff3b342b",
 
-    surface_container_low = "0xff1b1b1b",
+    surface_container_low = "0xff211b13",
 
-    surface_container_lowest = "0xff0e0e0e",
+    surface_container_lowest = "0xff130d07",
 
-    surface_dim = "0xff131313",
+    surface_dim = "0xff18120b",
 
-    surface_tint = "0xffc6c6c6",
+    surface_tint = "0xfff6bc70",
 
-    surface_variant = "0xff474747",
+    surface_variant = "0xff4f4539",
 
-    tertiary = "0xffe2e2e2",
+    tertiary = "0xffb9cda0",
 
-    tertiary_container = "0xff919191",
+    tertiary_container = "0xff3b4c29",
 
-    tertiary_fixed = "0xff5e5e5e",
+    tertiary_fixed = "0xffd5eaba",
 
-    tertiary_fixed_dim = "0xff474747",
+    tertiary_fixed_dim = "0xffb9cda0",
 
 }

@@ -51,7 +51,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("qs")
 
 	-- ── System services ───────────────────────────────────────────────────────
-	hl.exec_cmd("kdeconnect-indicator")
+	-- hl.exec_cmd("kdeconnect-indicator")
 	-- hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("/usr/lib/xdg-desktop-portal")

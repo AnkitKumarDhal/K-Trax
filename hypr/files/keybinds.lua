@@ -270,11 +270,17 @@ hl.bind(mainMod .. " + SLASH", hl.dsp.global(keybindsPopup), { description = "Op
 hl.bind(
 	"switch:on:Lid Switch",
 	hl.dsp.dpms({ action = "disable", monitor = "eDP-1" }),
-	{ description = "Disable laptop display when lid closes" }
+	{ locked = true, description = "Disable laptop display when lid closes" }
 )
 
 hl.bind(
 	"switch:off:Lid Switch",
 	hl.dsp.dpms({ action = "enable", monitor = "eDP-1" }),
-	{ description = "Enable laptop display when lid opens" }
+	{ locked = true, description = "Enable laptop display when lid opens" }
+)
+
+hl.bind(
+	mainMod .. " + SHIFT + D",
+	hl.dsp.dpms({ action = "enable" }),
+	{ locked = true, description = "Force enable all displays" }
 )

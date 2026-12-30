@@ -23,10 +23,10 @@ M.colors = {
 
 	-- Main accents
 	red = "#DB5F77",
-	green = "#6BC69F",
+	green = "#72CC6D",
 	yellow = "#E0B860",
 	blue = "#6792E0",
-	magenta = "#AE7DCF",
+	magenta = "#B77DE0",
 	cyan = "#5BB7C8",
 	orange = "#DE9060",
 	pink = "#D97698",
@@ -34,10 +34,10 @@ M.colors = {
 	-- Bright variants
 	brblack = "#52617A",
 	brred = "#E87B8E",
-	brgreen = "#87D6B2",
+	brgreen = "#9AE18D",
 	bryellow = "#EAC87F",
 	brblue = "#86AAE8",
-	brmagenta = "#C397DB",
+	brmagenta = "#D09BEA",
 	brcyan = "#7BCBD5",
 	brwhite = "#F3F6FC",
 }
@@ -134,8 +134,8 @@ function M.apply()
 	hi(0, "@tag", { fg = c.red })
 	hi(0, "@tag.attribute", { fg = c.yellow })
 	hi(0, "@tag.delimiter", { fg = c.muted })
-	hi(0, "@attribute", { fg = c.pink })
-	hi(0, "@module", { fg = c.cyan })
+	hi(0, "@attribute", { fg = c.pink, italic = true })
+	hi(0, "@module", { fg = c.orange })
 	hi(0, "@label", { fg = c.magenta })
 
 	-- ── Diagnostics ────────────────────────────────────────────────
@@ -208,6 +208,7 @@ function M.apply()
 	hi(0, "NvimTreeFolderIcon", { fg = c.blue })
 	hi(0, "NvimTreeOpenedFolderIcon", { fg = c.cyan })
 	hi(0, "NvimTreeClosedFolderIcon", { fg = c.blue })
+	hi(0, "NvimTreeIndentMarker", { fg = "#343A45" })
 
 	hi(0, "NvimTreeExecFile", { fg = c.green, bold = true })
 	hi(0, "NvimTreeImageFile", { fg = c.magenta })
