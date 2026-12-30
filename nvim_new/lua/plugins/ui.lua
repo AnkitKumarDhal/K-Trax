@@ -307,6 +307,10 @@ return {
 					end,
 					name = "heirline_tabline_select_buf",
 				},
+				{
+					provider = " │ ",
+					hl = "HeirlineTabSeparator",
+				},
 			}
 
 			local TablineBufferList = utils.make_buflist(TablineBufferBlock)
@@ -530,44 +534,44 @@ return {
 				-- Systems / backend
 				rs = {
 					icon = "",
-					color = "#FF7043",
+					color = "#D99476",
 					name = "Rust",
 				},
 
 				lua = {
 					icon = "",
-					color = "#5599FF",
+					color = "#789BD6",
 					name = "Lua",
 				},
 
 				py = {
 					icon = "",
-					color = "#FFD43B",
+					color = "#DDBD68",
 					name = "Python",
 				},
 
 				go = {
 					icon = "",
-					color = "#00ADD8",
+					color = "#72B8C6",
 					name = "Go",
 				},
 
 				-- Web development
 				js = {
 					icon = "",
-					color = "#F7DF1E",
+					color = "#DCC06B",
 					name = "JavaScript",
 				},
 
 				jsx = {
 					icon = "",
-					color = "#61DAFB",
+					color = "#80BDCE",
 					name = "React",
 				},
 
 				ts = {
 					icon = "",
-					color = "#3178C6",
+					color = "#7499CE",
 					name = "TypeScript",
 				},
 
@@ -579,51 +583,51 @@ return {
 
 				html = {
 					icon = "",
-					color = "#F06529",
+					color = "#DC8A70",
 					name = "HTML",
 				},
 
 				css = {
 					icon = "",
-					color = "#2965F1",
+					color = "#7696D0",
 					name = "CSS",
 				},
 
 				-- Data / configuration
 				json = {
 					icon = "",
-					color = "#E5B52B",
+					color = "#D6B86C",
 					name = "JSON",
 				},
 
 				toml = {
 					icon = "",
-					color = "#C678DD",
+					color = "#B48FCB",
 					name = "TOML",
 				},
 
 				yaml = {
 					icon = "",
-					color = "#CB70D7",
+					color = "#B48FCB",
 					name = "YAML",
 				},
 
 				yml = {
 					icon = "",
-					color = "#CB70D7",
+					color = "#B48FCB",
 					name = "YAML",
 				},
 
 				-- Shell
 				sh = {
 					icon = "",
-					color = "#56B870",
+					color = "#7FBC98",
 					name = "Shell",
 				},
 
 				fish = {
 					icon = "",
-					color = "#7CCBA2",
+					color = "#86C2A5",
 					name = "Fish",
 				},
 

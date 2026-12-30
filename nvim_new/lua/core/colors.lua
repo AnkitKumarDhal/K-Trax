@@ -22,22 +22,23 @@ M.colors = {
 	cmt = "#7E8AA3",
 
 	-- Main accents
-	red = "#EF476F",
-	green = "#2DD4A0",
-	yellow = "#F4C542",
-	blue = "#4F8CFF",
-	magenta = "#C65CFF",
-	cyan = "#21C7D9",
-	orange = "#FF914D",
-	pink = "#FF5D9E",
+	red = "#DB6E83",
+	green = "#79C6A5",
+	yellow = "#E0BD70",
+	blue = "#779CE0",
+	magenta = "#B48BCF",
+	cyan = "#69B9C8",
+	orange = "#DE9A70",
+	pink = "#D985A2",
 
-	-- Bright accents
+	-- Bright variants
 	brblack = "#52617A",
-	brred = "#FF6685",
-	brgreen = "#5BE7B0",
-	bryellow = "#FFD15C",
-	brblue = "#78A9FF",
-	brmagenta = "#DA80FF",
+	brred = "#E88B9B",
+	brgreen = "#96D6B9",
+	bryellow = "#EACD8F",
+	brblue = "#96B4E8",
+	brmagenta = "#C8A6DB",
+	brcyan = "#8ACDD5",
 	brwhite = "#F3F6FC",
 }
 
@@ -280,7 +281,7 @@ function M.apply()
 	hi(0, "HeirlineTabBufModified", { fg = "#F4C542", bg = "#0D1727" })
 	hi(0, "HeirlineTabBufCloseActive", { fg = "#FF6685", bg = "#172B49" })
 	hi(0, "HeirlineTabBufCloseInactive", { fg = "#D45A75", bg = "#0D1727" })
-	hi(0, "HeirlineTabSeparator", { fg = "#526D91", bg = "#000000" })
+	hi(0, "HeirlineTabSeparator", { fg = "#52617A", bg = "#000000" })
 	hi(0, "HeirlineTabSep", { fg = "#526D91", bg = "#000000" })
 	hi(0, "HeirlineTablineOffset", { fg = "#9AADC9", bg = "#000000" })
 	hi(0, "TabLine", { fg = "#9AADC9", bg = "#000000" })
